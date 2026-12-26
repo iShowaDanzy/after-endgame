@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>After Endgame, explained</title>
+<meta name="claude:search" content="An interactive visual explainer of the Marvel film story from the end of Avengers: Endgame to Avengers: Doomsday, told in 17 small 3D pixel scenes you step through and turn. It covers the TVA, Loki's tree of timelines, Kang and how Battleworld is made, then sorts the plot holes into answered, partly and no answer, with comics origins, fan theories and sources. Unofficial fan guide with full spoilers.">
+<meta name="description" content="An unofficial, interactive guide to the Marvel film story from Endgame to Avengers: Doomsday, in small 3D pixel scenes. Full spoilers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%230c3b47' d='M0 0h8v8H0z'/%3E%3Cpath fill='%2335d0a5' d='M2 1h4v3H2z'/%3E%3Cpath fill='%23ff5d4a' d='M3 4h2v3H3z'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Jersey+20&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef7f0,#0a2e38);--panel:light-dark(#ffffff,#0f3d49);--deep:light-dark(#0c3b47,#062029);--ink:light-dark(#0b2f39,#eaf7f0);--soft:light-dark(#3d6068,#a9cbc9);--line:light-dark(#c3dcd3,#23606c);--hot:#ff5d4a;--hotink:light-dark(#b52a18,#ff9384);--s:light-dark(#b9efd6,#1c7a63);--c:light-dark(#ffe28f,#7a5b0c);--t:light-dark(#ffc9bf,#8c3428);--m:light-dark(#c4e3ff,#24527d);--r:light-dark(#dbe5e0,#3f5c66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Jersey 20","Atkinson Hyperlegible",system-ui,sans-serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+p{margin:0}button,summary{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px;border-radius:6px}
+.in{max-width:1240px;margin:auto;padding:0 16px}
+header{background:var(--deep);color:#eaf7f0}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px}
+header h1{font-size:clamp(27px,7vw,38px)}
+nav{display:flex;gap:4px}nav a{display:flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none;font-weight:700;font-size:16px}nav a:hover{text-decoration:underline}
+#player{background:var(--deep);color:#eaf7f0;padding-bottom:20px}
+#stage{position:relative;height:min(48svh,460px);min-height:270px;overflow:hidden;background:#12323f;touch-action:pan-y;cursor:grab}
+#stage:active{cursor:grabbing}canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
+#labels button{position:absolute;left:0;top:0;border:0;background:none;padding:10px 4px;margin:0;will-change:transform;touch-action:manipulation}
+#labels span{display:flex;align-items:center;gap:6px;background:#fbfffc;color:#0b2f39;font-weight:700;font-size:14px;line-height:1.1;padding:4px 8px 4px 6px;border-radius:5px;white-space:nowrap;box-shadow:0 2px 0 #0006}
+#labels i{width:10px;height:10px;flex:none;background:var(--d,#0b2f39)}#labels [aria-pressed=true] span{background:#ffe28f}
+#nogl[hidden]{display:none!important}#ttl:focus{outline:none}#nogl{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
+#slide{position:absolute;inset:auto 12px 10px;display:grid;gap:0;background:#062029d9;padding:6px 12px 2px;border-radius:8px;font-size:14px;font-weight:700}
+#slide[hidden]{display:none}#slide input{width:100%;height:40px;accent-color:var(--hot);margin:0;touch-action:none}
+#ctl{display:grid;grid-template-columns:1fr auto 1.3fr;gap:10px;align-items:center;padding-block:12px}
+#ctl button{min-height:50px;border-radius:8px;border:2px solid #4f8b93;background:none;font-weight:700}#count{font-size:24px}#ctl button:disabled{opacity:.4;cursor:default}
+#next{background:var(--hot)!important;border-color:var(--hot)!important;color:#1c0a06}
+#ctl button:active{transform:translateY(2px)}
+#cap{display:grid;gap:10px;align-content:start}#cap h2{font-size:clamp(35px,9.2vw,54px)}#say{font-size:19px;line-height:1.45;max-width:60ch}
+#when{color:#a9cbc9;font-weight:700;font-size:15px}
+#whois{min-height:0;background:#ffe28f;color:#2b2104;border-radius:8px;padding:8px 12px;font-size:16px}#whois:empty{display:none}
+#player{--s:#1c7a63;--c:#7a5b0c;--t:#8c3428;--m:#24527d;--r:#3f5c66;--line:#2b6672;--soft:#a9cbc9}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:2px 8px;border-radius:5px;background:var(--s);line-height:1.4;white-space:nowrap}.tag.c{background:var(--c)}.tag.t{background:var(--t)}.tag.m{background:var(--m)}.tag.r{background:var(--r)}.tag svg{width:12px;height:12px;fill:currentColor;flex:none}
+details>summary{min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;list-style:none}summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font:400 32px/1 "Jersey 20",monospace;width:18px;color:var(--hot);flex:none}[open]>summary::before{content:"–"}
+.facts{display:grid;gap:14px;margin:0;padding:0;list-style:none}.facts li{display:grid;gap:4px;justify-items:start}.src{font-size:14px;color:var(--soft)}.src a{display:inline-block;padding:4px 0;margin-right:12px}
+.pair{display:grid;gap:12px}.pair b{display:block;color:var(--soft);font-size:15px}
+#line{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x proximity;padding:16px 0 12px;scrollbar-width:thin;scrollbar-color:#4f8b93 transparent}
+#line button{flex:none;scroll-snap-align:center;border:0;background:none;width:112px;min-height:74px;padding:0 6px;display:grid;justify-items:center;align-content:start;gap:3px;font-size:14px;line-height:1.2;color:#cfe6e2;position:relative}
+#line button::before{content:"";position:absolute;top:9px;left:0;right:0;height:4px;background:#2b6672}#line button:first-child::before{left:50%}#line button:last-child::before{right:50%}
+#line i{width:22px;height:22px;background:#4f8b93;border:5px solid #062029;position:relative}#line .done i{background:#35d0a5}#line [aria-current] i{background:var(--hot);transform:scale(1.35)}#line [aria-current]{color:#fff;font-weight:700}#line small{font-size:13px;color:#a9cbc9;font-weight:400}
+section{padding:52px 0}section h2{font-size:clamp(40px,10vw,64px)}.lead{font-size:19px;max-width:62ch;margin:12px 0 26px;color:var(--soft)}
+.key{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0 0 24px}.key span{white-space:normal}
+#flow{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+#flow a{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;background:var(--panel);border:2px solid var(--line);border-radius:8px;text-decoration:none;font-weight:700;height:100%}#flow a:hover{border-color:var(--hot)}#flow .num{font-size:32px;color:var(--hotink);width:20px;flex:none}
+#flow li:last-child a{background:var(--hot);border-color:var(--hot);color:#1c0a06}#flow li:last-child .num{color:#1c0a06}
+#filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}#filters button{min-height:44px;padding:0 14px;border-radius:8px;border:2px solid var(--line);background:var(--panel);font-weight:700}#filters [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#cards{display:grid;gap:14px}
+.hole{align-content:start;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:8px}.hole h3{font-size:31px}.hole[hidden]{display:none}
+.v{justify-self:start;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}.v i{display:flex;gap:2px}.v i::before,.v i::after{content:"";width:9px;height:14px;background:var(--line)}.v.p i::before,.v.a i::before,.v.a i::after{background:#2bb98f}
+.go{justify-self:start;min-height:44px;display:inline-flex;align-items:center;font-weight:700;color:var(--hotink)}
+#battle{background:var(--hot);color:#1c0a06}#battle .lead{color:#3a120b}#battle .src{color:#3a120b}
+#roots{display:grid;gap:18px;padding:0;margin:0 0 40px;list-style:none}#roots .num{font-size:50px}#roots b{font-size:19px}
+table{width:100%;border-collapse:collapse;background:#fff7ea;color:#2a120c;border-radius:10px;overflow:hidden}th,td{text-align:left;vertical-align:top;padding:12px 14px;border-top:1px solid #f0cdb8}thead th{background:#1c0a06;color:#fff7ea;border:0;font-size:18px}tbody th{width:22%}
+@media(max-width:640px){thead{display:none}tbody tr{display:block;padding:12px 14px;border-top:1px solid #f0cdb8}tbody th,td{display:block;border:0;padding:2px 0;width:auto}tbody th{font:400 27px/1.1 "Jersey 20",sans-serif}td::before{content:attr(data-l)": ";font-weight:700}}
+#sources ul{padding:0;margin:0;list-style:none;display:grid;gap:4px 28px}#sources li{padding:6px 0;border-bottom:1px solid var(--line);font-size:16px}#sources small{color:var(--soft);font-size:14px;display:block}
+footer{background:var(--deep);color:#cfe6e2;padding:32px 0 48px}footer p{max-width:70ch;margin-bottom:12px}
+#gate{position:fixed;inset:0;z-index:9;background:#062029ee;color:#eaf7f0;display:grid;place-items:center;padding:20px;overflow:auto}#gate[hidden]{display:none}
+#gate div{max-width:460px;display:grid;gap:16px}#gate h2{font-size:clamp(48px,14vw,72px)}#gate p{font-size:19px}#gate #unoff{font-size:16px;color:#a9cbc9}#gate button{min-height:54px;border-radius:8px;font-weight:700;border:2px solid #4f8b93;background:none;color:inherit}#gate button:first-of-type{background:var(--hot);border-color:var(--hot);color:#1c0a06}
+@media(min-width:900px){
+ #play{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;column-gap:32px;height:clamp(434px,72vh,680px)}
+ #stage{grid-area:1/1/3/2;height:100%;min-height:0;border-radius:12px}#cap{grid-area:1/2;overflow-y:auto;padding-right:8px;padding-top:6px}#ctl{grid-area:2/2;padding-bottom:0;align-self:end}
+ #play{padding-inline:16px}#line{padding-top:22px}
+ #flow{grid-template-columns:repeat(4,1fr)}#cards{grid-template-columns:repeat(2,1fr)}#roots{grid-template-columns:repeat(4,1fr);gap:28px}#sources ul{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:899px){#play{padding:0}#ctl,#cap{padding-inline:16px}}
+@media(max-width:380px){nav a{padding:0 6px;font-size:15px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head><body>
+<header><div class="in"><h1>After Endgame</h1><nav aria-label="Sections"><a href="#loopholes">Loopholes</a><a href="#battle">Comics</a></nav></div></header>
+<main>
+<div id="player" role="group" aria-label="The story, scene by scene">
+ <div class="in" id="play">
+  <div id="stage"><canvas id="cv" aria-hidden="true"></canvas><p id="nogl" hidden>This browser can’t draw the 3D scenes. The story below still works.</p><div id="labels"></div><label id="slide" hidden><span>Drag to crash the worlds together</span><input id="mix" type="range" min="0" max="100" value="10"></label></div>
+  <div id="ctl"><button id="prev" type="button">Back</button><span id="count" class="num"></span><button id="next" type="button">Next scene</button></div>
+  <div id="cap"><p id="whois" aria-live="polite"></p><p id="when"></p><h2 id="ttl" tabindex="-1"></h2><p id="say"></p><p id="tagline"></p><details id="more"><summary>What the real scene looks like</summary><div id="deep"></div></details></div>
+ </div>
+ <div class="in"><div id="line" role="group" aria-label="Timeline"></div></div>
+</div>
+<section id="short"><div class="in"><h2>Doomsday in eight steps</h2><p class="lead">One favour leads to the end of nearly every world. Tap a step to see it.</p><ol id="flow"></ol></div></section>
+<section id="loopholes" style="padding-top:0"><div class="in"><h2>The loopholes, sorted</h2><p class="lead">What the film shows, what fans think, and where nobody knows yet.</p><div class="key" id="key"></div><div id="filters" role="group" aria-label="Show loopholes"></div><div id="cards"></div></div></section>
+<section id="battle"><div class="in"><h2>Where Battleworld comes from</h2><p class="lead">The idea is over 40 years old.</p><ol id="roots"></ol>
+<table><thead><tr><th scope="col">What changes</th><th scope="col">2015 comic</th><th scope="col">The film</th></tr></thead><tbody id="vs"></tbody></table></div></section>
+<section id="sources"><div class="in"><h2>Sources</h2><p class="lead">Theories belong to the people named beside them.</p><ul id="srcs"></ul></div></section>
+</main>
+<footer><div class="in"><p>This is an unofficial fan explainer. It isn’t made by, linked to or approved by Marvel or Disney. All the drawings are original, so nobody here looks like the film version on purpose: follow the name labels.</p><p>The Doomsday parts are built from reviews, recaps, interviews and video transcripts read on 26 December 2026. The film itself wasn’t watched for this page, so small details may be off, and new interviews may change the answers.</p></div></footer>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt"><div><h2 id="gt">Big spoilers ahead</h2><p>This tells the whole Marvel story after Endgame, with the ending of Avengers: Doomsday.</p><p id="unoff">Unofficial fan guide. Not made or approved by Marvel.</p><button id="g1" type="button">Start from Endgame</button><button id="g2" type="button">Skip to Doomsday</button></div></div>
+<script src="three.min.js"></script><script src="engine.js"></script><script src="sets.js"></script><script src="sets2.js"></script><script src="story.js"></script><script src="app.js"></script>
+</body></html>
